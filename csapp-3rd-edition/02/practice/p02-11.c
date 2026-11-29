@@ -59,6 +59,8 @@ int main(void) {
 	int even[6] = {1,2,3,4,5,6};
 	int odd[7] = {1,2,3,4,5,6,7};
 
+
+    printf("\n---------------Practice Problem 2.11---------------\n");
 	printf("Array #1 - Even\n");
 	printf("\nprinting array:\n");
 	print_array(even,6);
@@ -77,6 +79,22 @@ int main(void) {
 	printf("\nprinting array - reverse:\n");
 	print_array(odd,7);
 	printf("\n");
+
+     printf("A. For cnt = 2k + 1, what are the values of first and last during the final iteration?\n");
+	 printf("  Answer: First and Last will both be k\n\n");
+
+     printf("B. Why does inplace_swap() set the array element to 0?\n");
+	 printf("  Answer: inplace_swap() doesn't switch it from start to finish. It swaps it from end to end;\n");
+     printf("          this means it actually ends in the middle, and is ending with this call:\n\n");
+
+	 printf("            inplace_swap(4,4);\n\n");
+
+     printf("          when you give swap two matching values? they create a bitmask of all 00s\n");
+     printf("          y becomes 0, x becomes 0, and then they both stay zero!\n\n");
+
+     printf("C. Modify the code to prevent this problem!\n");
+	 printf("  Answer: Very simple fix! Just get rid of the equals sign. The last one doesn't need to be rotated,\n");
+     printf("           plus the even version doesn't even need it (even ends with first:2 last:3)\n\n");
 
 	return 0;
 }
@@ -107,3 +125,35 @@ void print_array(int a[], int n) {
 	}
 	printf("\n");
 }
+
+
+/*******************************
+###############
+   "Answers"
+###############
+
+A. First and Last will both be 'k'.
+
+##############
+
+B. Inplace_swap doesn't switch it from start to finish. It swaps it from end to end;
+   this means it actually ends in the middle, and is ending with this call:
+
+      inplace_swap(4,4);
+
+   What happens when you give swap two matching values? they create a bitmask of all 00s
+   "y becomes 0, x becomes 0, and then they both stay zero!"
+
+##############
+
+C. Very simple fix! Just get rid of the equals sign. The last one doesn't need to be rotated,
+   plus the even version doesn't even need it (even ends with first:2 last:3)
+
+    void reverse_array(int a[], int cnt) {
+        int first, last;
+        for (first = 0; last = cnt-1;
+             first < last;
+             first++,last--)
+             inplace_swap(&a[first], &a[last]);
+    }
+*******************************/
