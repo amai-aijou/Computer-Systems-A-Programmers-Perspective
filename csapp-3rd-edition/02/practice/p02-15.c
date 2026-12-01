@@ -1,9 +1,9 @@
 /*┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
                  ❤︎︎࣪    I N F O R M A T I O N    ❤︎︎࣪    				 
-   ❤︎︎࣪ Name: p02-14.c
+   ❤︎︎࣪ Name: p02-15.c
    ❤︎︎࣪ Purpose: 
    ❤︎︎࣪ Author: amai-aijou
-   ❤︎︎࣪ Date: Sun Nov 29 06:06:19 PM CST 2026
+   ❤︎︎࣪ Date: Sun Nov 29 07:23:25 PM CST 2026
   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛*/
                                                                 
 /*┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -28,28 +28,24 @@
   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛*/
 int main(void) {
 
-	char x = 0x55;
-	char y = 0x39;
+	int x = 1, y = 1;
 
-	printf("-------------------EXERCISE p02-14-------------------\n\n");
-	printf(COLOR_MAGENTA "Q. Support the below byte values. Fill in the table!\n\n");
+	printf("-------------------EXERCISE p02-15-------------------\n\n");
+	printf(COLOR_MAGENTA "Q. With only logical and bitwise operations, recreate the below C expression\n\n");
 
-	printf(COLOR_MAGENTA    "    char x = 0x55\n");
-	printf(COLOR_MAGENTA    "    char y = 0x39\n\n");
+	printf(COLOR_CYAN    "    x == y\n\n");
 
-	printf(COLOR_CYAN "Expression      Guess       Output     \n");
-	printf(COLOR_RESET"  x & y         0x7D                      \n");
-	printf(COLOR_RESET"  x | y                                \n");
-	printf(COLOR_RESET" ~x | ~y                               \n");
-	printf(COLOR_RESET"  x & !y                               \n");
-	printf(COLOR_RESET" x && y                                \n");
-	printf(COLOR_RESET" x || y                                \n");
-	printf(COLOR_RESET"!x || !y                               \n");
-	printf(COLOR_RESET" x && ~y                               \n");
+	while (x != 0) {
+		printf("Please enter two numbers to compare (0 to quit): ");
+		scanf("%d %d", &x, &y);
+		if (!(x ^ y)) {
+			printf("Equal! x == y\n");
+		} else {
+			printf("nope!  x != y\n");
+		}
+	}
+
+	printf("Answer: (!(x ^ y)) = (x == y)\n");
 
 	return 0;
 }
-
-/*┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-                   ❤︎︎࣪    F U N C T I O N S    ❤︎︎࣪    
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛*/
