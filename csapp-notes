@@ -123,3 +123,23 @@
     * If you do another XOR with either a or b, you will end up with the opposite variable
     * This happens because you are saying, `only change this if it is different` (because XOR only takes different bits!)
     * So if A had a 1 and B had a 0, your bitmask would be 1; then, 1^1 = 0, 1^0 = 1
+
+  "2.1.9 Shift Operations in C"
+  - See C Programming: A Modern Approach for details, most of this chapter was covered in my notes on my github
+  - Two types of shift:
+    * "Logical" shift: fills the left end with zeroes
+    * "Arithmethic" shift: fills the left end with k repetitions of the most significant bit (matters most for signed integers)
+  - The C standard does not actually enforce or push any single method...so be ready for either!
+
+"2.2 - Integer Representations"
+
+  "2.2.1 Integral Data Types"
+  [no notes, just intro stuff]
+
+  "2.2.2 Unsigned Encodings"
+  - x with an -> over it: symbol for complete bit vector
+  - "two's-complement" is where the most significant bit is used to denote negativity. literally, "subtract this number from the equation if it's a 1"
+      0001 = 1
+      0101 = 5
+      1001 = -7
+      1111 = -1

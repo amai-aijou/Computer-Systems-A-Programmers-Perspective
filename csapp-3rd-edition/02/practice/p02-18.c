@@ -1,5 +1,5 @@
 /*┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-                 ❤︎︎࣪    I N F O R M A T I O N    ❤︎︎࣪    				 
+                 ❤︎︎࣪    I N F O R M A T I O N    ❤︎︎࣪                     
    ❤︎︎࣪ Name: p02-18.c
    ❤︎︎࣪ Purpose: 
    ❤︎︎࣪ Author: amai-aijou
@@ -28,29 +28,29 @@
   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛*/
 int main(void) {
 
-	printf("-------------------EXERCISE p02-18-------------------\n\n");
-	printf(COLOR_MAGENTA "Q. Convert the hex numbers to the right of the assembly instrucitons to decimal. Show whether negative or not!\n\n");
+    printf("-------------------EXERCISE p02-18-------------------\n\n");
+    printf(COLOR_MAGENTA "Q. Convert the hex numbers to the right of the assembly instrucitons to decimal. Show whether negative or not!\n\n");
 
-	printf(COLOR_CYAN    "    Note: they mean the 0x sections to the right of 'sub', 'mov', 'add', etc\n\n");
-	printf(COLOR_RESET   "\n");
+    printf(COLOR_CYAN    "    Note: they mean the 0x sections to the right of 'sub', 'mov', 'add', etc\n\n");
+    printf(COLOR_RESET   "\n");
 
 
-	printf("4004d0: 48 81 ec e0 02 00 00 	sub 	$0x2e0,%rsp 			A. 0000 0000 0000 0000 0000 0010 1110 0000			\n");
-	printf("4004d7: 48 8b 44 24 a8 			mov 	-0x58(%rsp),%rax 		B. 0000 0000 0000 0000 0000 0000 0101 1000			\n");
-	printf("4004d7: 48 8b 44 24 a8 			mov 	-0x58(%rsp),%rax 		B. 1111 1111 1111 1111 1111 1111 1010 1000			\n");
-	printf("4004dc: 48 03 47 28 			add 	0x28(%rdi),%rax 		C. 0000 0000 0000 0000 0000 0000 0010 1000			\n");
-	printf("4004e0: 48 89 44 24 d0 			mov 	%rax,-0x30(%rsp) 		D. 1111 1111 1111 1111 1111 1111 1101 0000			\n");
-	printf("4004e5: 48 8b 44 24 78 			mov 	0x78(%rsp),%rax 		E. 0000 0000 0000 0000 0000 0000 0111 1000			\n");
-	printf("4004ea: 48 89 87 88 00 00 00 	mov 	%rax,0x88(%rdi) 		F. 0000 0000 0000 0000 0000 0000 1000 1000			\n");
-	printf("4004f1: 48 8b 84 24 f8 01 00 	mov 	0x1f8(%rsp),%rax 		G. 0000 0000 0000 0000 0000 0001 1111 1000			\n");
-	printf("4004f8: 00														   													\n");
-	printf("4004f9: 48 03 44 24 08 			add 	0x8(%rsp),%rax			   													\n");
-	printf("4004fe: 48 89 84 24 c0 00 00 	mov 	%rax,0xc0(%rsp) 		H. 0000 0000 0000 0000 0000 0000 1100 0000			\n");
-	printf("400505: 00														   							 						\n");
-	printf("400506: 48 8b 44 d4 b8 			mov 	-0x48(%rsp,%rdx,8),%rax I. 0000 0000 0000 0000 0000 0000 0100 1000			\n");
-	printf("400506: 48 8b 44 d4 b8 			mov 	-0x48(%rsp,%rdx,8),%rax I. 1111 1111 1111 1111 1111 1111 1011 1000			\n");
+    printf("4004d0: 48 81 ec e0 02 00 00    sub     $0x2e0,%rsp             A. 0000 0000 0000 0000 0000 0010 1110 0000          \n");
+    printf("4004d7: 48 8b 44 24 a8          mov     -0x58(%rsp),%rax        B. 0000 0000 0000 0000 0000 0000 0101 1000          \n");
+    printf("4004d7: 48 8b 44 24 a8          mov     -0x58(%rsp),%rax        B. 1111 1111 1111 1111 1111 1111 1010 1000          \n");
+    printf("4004dc: 48 03 47 28             add     0x28(%rdi),%rax         C. 0000 0000 0000 0000 0000 0000 0010 1000          \n");
+    printf("4004e0: 48 89 44 24 d0          mov     %rax,-0x30(%rsp)        D. 1111 1111 1111 1111 1111 1111 1101 0000          \n");
+    printf("4004e5: 48 8b 44 24 78          mov     0x78(%rsp),%rax         E. 0000 0000 0000 0000 0000 0000 0111 1000          \n");
+    printf("4004ea: 48 89 87 88 00 00 00    mov     %rax,0x88(%rdi)         F. 0000 0000 0000 0000 0000 0000 1000 1000          \n");
+    printf("4004f1: 48 8b 84 24 f8 01 00    mov     0x1f8(%rsp),%rax        G. 0000 0000 0000 0000 0000 0001 1111 1000          \n");
+    printf("4004f8: 00                                                                                                          \n");
+    printf("4004f9: 48 03 44 24 08          add     0x8(%rsp),%rax                                                              \n");
+    printf("4004fe: 48 89 84 24 c0 00 00    mov     %rax,0xc0(%rsp)         H. 0000 0000 0000 0000 0000 0000 1100 0000          \n");
+    printf("400505: 00                                                                                                          \n");
+    printf("400506: 48 8b 44 d4 b8          mov     -0x48(%rsp,%rdx,8),%rax I. 0000 0000 0000 0000 0000 0000 0100 1000          \n");
+    printf("400506: 48 8b 44 d4 b8          mov     -0x48(%rsp,%rdx,8),%rax I. 1111 1111 1111 1111 1111 1111 1011 1000          \n");
 
-	return 0;
+    return 0;
 }
 
 /*┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
