@@ -143,3 +143,22 @@
       0101 = 5
       1001 = -7
       1111 = -1
+
+  - "When one operand is signed and the other is not, C implicitly casts the signed to unsigned!"
+  
+      -1 < 0U // FALSE! Evaluates to: Umax < 0U, which is not true
+
+  "2.2.6 Expanding the Bit Representation of a Number"
+  - In negative numbers, the - is actually an operator, not part of the number itself. This means it is evaluated separately:
+
+      Tmax8: 127
+      Tmin8: (-Tmin - 1)
+
+    * the highest the positive can do is 127, so Tmax = 127. on the lower side, remember - is an operator, it's not applied immediately. if we did 128, it would be:
+
+      Tmin8: -128
+      Tmin8: -(128)
+
+    * It would try to evaluate the 128 first, *then* negate it. Since 128 is larger than Tmax8, it fails (or worse, undefined behavior). So, we do (-Tmax - 1)!
+  - "Zero Extension": adding leading zeroes to an unsigned number to convert it to a larger type
+  - "Signed Extension": adding leading copies of the most significant bihould  to an Two's Complement number to convert it to a larger type
