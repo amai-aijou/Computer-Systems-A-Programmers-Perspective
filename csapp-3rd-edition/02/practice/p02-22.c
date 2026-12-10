@@ -35,24 +35,24 @@ int main(void) {
 	printf(COLOR_CYAN    "    B2T (x) = -x   2    +   E     x 2 \n");
 	printf(COLOR_CYAN    "       w        w-1        i=0     i\n");
 
-	printf(COLOR_MAGENTA "(a) [1100]\n");
-	printf(COLOR_RESET   " Formula: (-1 * 2**3) + (1 * 2**2) + (0 * 2**1) + (0 * 2**0)\n");
-	printf(              "Simplify:     -8      +     4      +     0      +      0\n");
-	printf(              "  Answer: -4\n");
-	printf(              "   Check: %d\n", 0b1100 - 0b10000);
+	printf(COLOR_MAGENTA "(a) [1011]\n");
+	printf(COLOR_RESET   " Formula: (-1 * 2**3) + (0 * 2**2) + (1 * 2**1) + (1 * 2**0)\n");
+	printf(              "Simplify:     -8      +     0      +     2      +      1\n");
+	printf(              "  Answer: -5\n");
+	printf(              "   Check: %d\n", 0b1011 - 0b10000);
 	//Note: binary strings are unsigned in C. Using the same (2w - 2w-1 = 2w-1) trick, we can make it signed by subtracting 0b10000!
 
-	printf(COLOR_MAGENTA "(b) [11100]\n");
-	printf(COLOR_RESET   " Formula: (-1 * 2**4) + (1 * 2**3) + (1 * 2**2) + (0 * 2**1) + (0 * 2**0)\n");
-	printf(              "Simplify:     -16     +     8      +     4      +     0      +      0\n");
-	printf(              "  Answer: -4\n");
-	printf(              "   Check: %d\n", 0b11100 - 0b100000);
+	printf(COLOR_MAGENTA "(b) [11011]\n");
+	printf(COLOR_RESET   " Formula: (-1 * 2**4) + (1 * 2**3) + (0 * 2**2) + (1 * 2**1) + (1 * 2**0)\n");
+	printf(              "Simplify:    -16      +     8      +     0      +     2      +      1\n");
+	printf(              "  Answer: -5\n");
+	printf(              "   Check: %d\n", 0b11011 - 0b100000);
 
-	printf(COLOR_MAGENTA "(c) [111100]\n");
-	printf(COLOR_RESET   " Formula: (-1 * 2**5) + (1 * 2**4) + (1 * 2**3) + (1 * 2**2) + (0 * 2**1) + (0 * 2**0)\n");
-	printf(              "Simplify:     -32     +     16     +     8      +     4      +     0      +      0\n");
-	printf(              "  Answer: -4\n");
-	printf(              "   Check: %d\n", 0b111100 - 0b1000000);
+	printf(COLOR_MAGENTA "(c) [111011]\n");
+	printf(COLOR_RESET   " Formula: (-1 * 2**5) + (1 * 2**4) + (1 * 2**3) + (0 * 2**2) + (1 * 2**1) + (1 * 2**0)\n");
+	printf(              "Simplify:     -32     +     16     +     8      +     0      +     2      +      1\n");
+	printf(              "  Answer: -5\n");
+	printf(              "   Check: %d\n", 0b111011 - 0b1000000);
 
 
 	return 0;
