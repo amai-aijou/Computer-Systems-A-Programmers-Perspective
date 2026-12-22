@@ -162,3 +162,31 @@
     * It would try to evaluate the 128 first, *then* negate it. Since 128 is larger than Tmax8, it fails (or worse, undefined behavior). So, we do (-Tmax - 1)!
   - "Zero Extension": adding leading zeroes to an unsigned number to convert it to a larger type
   - "Signed Extension": adding leading copies of the most significant bihould  to an Two's Complement number to convert it to a larger type
+
+"2.3 - Integer Arithmetic"
+
+  "2.3.1 Unsigned Addition"
+  - unsigned addition will always overflow; for example, 255 + 1 = 0
+  - If you have a signed and unsigned number, the result will be unsigned...BUT, if the result can fit into a signed version, then C seems to leave it signed
+
+
+  Note: These formulas are hard to type out into text, paper notes are better!
+
+  "T2U"
+  - essentially, if there's a 1 in the MSB (Most Significant Bit), you do 1 * 2^w (otherwise it is 0 * 2^w, which you can skip)
+  - so it's just x if the number is positive (aka no 1 in MSB), and 1 * 2^w + x if negative number
+
+  "T+T"
+  - U2T(T2U(x) + T2U(y))
+  - since you're doing the same T2U twice, it simplifies down to (x + y) mod 2^w
+  - they simplify because the MSB * 2w will always be either zero or 2^w, which will always fit into mod 2^w (either as a 0, or equal to mod 2^w!)
+
+  "Detecting overflow"
+  - If x and y are greater than zero, but the sum is less than zero, positive overflow has occurred
+
+  "2.3.3 Two's-Complement Negation"
+  - If x is TMin, then it is simply Tmin
+  - Otherwise, it is -x
+
+  "2.3.4 Unsigned Multiplication"
+  - (x * y) % 2**w
