@@ -32,19 +32,23 @@ int main(void) {
 	printf("-------------------EXERCISE p02-35-------------------\n\n");
 	printf(COLOR_MAGENTA "Q. You can't use subtraction to prove addition overflow, so why can you use division to test multiplication?\n\n");
 
-	printf(COLOR_MAGENTA "(1) Show that x*y can be written as x*y = p + t2w, where t = 0 unless there is overflow\n");
-	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "5 * 4 = 4 + 1*w*4\n");
-	printf(COLOR_CYAN    "    Exp.: " COLOR_RESET "it's essentially 4 + (number of times it loops past the width of the string, aka 2^4, or 16)\n");
+	printf(COLOR_CYAN    "    p = result of two's-complement multiplication on x and y\n");
+	printf(COLOR_CYAN    "    q = result of dividng p by x\n");
 
-	printf(COLOR_MAGENTA "(2) Show that p = x * q + r, where |r| < |x|\n");
+	printf(COLOR_MAGENTA "(1) Show that x*y can be written as x*y = p + t2w, where t = 0 unless there is overflow\n");
+	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "5 * 4 = 4 + 1 * 2^4\n");
+	printf(COLOR_CYAN    "   Simp.: " COLOR_RESET "it's essentially 4 + (number of times it loops past the width of the string, aka 2^4, or 16)\n");
+	printf(COLOR_CYAN    "   Expl.: " COLOR_RESET "U2T(p) = x[w-1]* -2^w + \n\n");
+
+	printf(COLOR_MAGENTA "(2) Show that p = x * q + r, where ||r|| < ||x||\n");
 	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "6 = 2 * 3 + 0\n");
 	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "-7 = 3 * -2 + 1\n");
-	printf(COLOR_CYAN    "    Exp.: " COLOR_RESET "r is less than x because it's just the remainder of division.\n");
+	printf(COLOR_CYAN    "    Exp.: " COLOR_RESET "r is less than x because it's just the remainder of division.\n\n");
 
 	printf(COLOR_MAGENTA "(3) Prove that q = y if and only if r = t = 0\n");
 	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "6 = 2 * 3 + 0\n");
 	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "-7 = 3 * -2 + 1\n");
-	printf(COLOR_CYAN    "    Exp.: " COLOR_RESET "since INT_MIN = INT_MAX + 1, you will be 'off by 1' when negative, creating a remainder\n");
+	printf(COLOR_CYAN    "    Exp.: " COLOR_RESET "since INT_MIN = INT_MAX + 1, you will be 'off by 1' when negative, creating a remainder\n\n");
 
 	return 0;
 }
@@ -56,8 +60,8 @@ int tmult_ok(int x, int y) {
 
 	int p = x*y;
 	// If x is not zero, dividing p by x gives y!
-	// Operator precedence: (!x) | ((p/x) == y)
-	return !x | p/x == y;
+	// Operator precedence: (!x) || ((p/x) == y)
+	return !x || p/x == y;
 }
 
 /* 4-bit multiplication
@@ -66,9 +70,9 @@ int tmult_ok(int x, int y) {
  * X is 0:
  * 0 * 2 = 0
  *
- * !0 | 0 / 0 == 0010
- * 1 | 0 == 0010
- * 1 | 0
+ * !0 || 0 / 0 == 0010
+ * 1 || 0 == 0010
+ * 1 || 0
  * 1111
  *
  * return TRUE
@@ -84,9 +88,9 @@ int tmult_ok(int x, int y) {
  *  -------
  *   0110 6
  *
- * (!x) | ((p/x) == y)
- * !0010 | 0110 / 0010 == 0011
- *    0  |  0011 == 0011
+ * (!x) || ((p/x) == y)
+ * !0010 || 0110 / 0010 == 0011
+ *    0  ||  0011 == 0011
  *    0011
  *
  * return TRUE
@@ -105,10 +109,10 @@ int tmult_ok(int x, int y) {
  *  -------
  *   1000
  *
- * (!x) | ((p/x) == y)
- * 0010 | 1000 / 0010 == 0100
- * 0010 | 1100 == 0100
- *   0 | 0
+ * (!x) || ((p/x) == y)
+ * 0010 || 1000 / 0010 == 0100
+ * 0010 || 1100 == 0100
+ *   0 || 0
  *
  * return FALSE
  *
@@ -118,8 +122,8 @@ int tmult_ok(int x, int y) {
  *
  * 2 * 8 = 16
  *
- * !0010 | 0000 / 0010 == 1000
- *   0  | 0000 == 1000
- *   0 | 0
+ * !0010 || 0000 / 0010 == 1000
+ *   0  || 0000 == 1000
+ *   0 || 0
  *
  *  return FALSE

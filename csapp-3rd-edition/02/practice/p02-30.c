@@ -39,8 +39,14 @@ int main(void) {
 	printf(COLOR_CYAN    "     Add: " COLOR_RESET "5 + 6\n");
 	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(5,6)); 
 
+	printf(COLOR_CYAN    "     Add: " COLOR_RESET "-5 + -6\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(-5,-6)); 
+
 	printf(COLOR_MAGENTA "(b) Overflow\n");
 	printf(COLOR_CYAN    "     Add: " COLOR_RESET "INT_MAX + 6\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(INT_MAX,6)); 
+
+	printf(COLOR_CYAN    "     Add: " COLOR_RESET "UINT_MAX + 6\n");
 	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(UINT_MAX,6)); 
 
 	return 0;
@@ -51,7 +57,15 @@ int main(void) {
   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛*/
 int tadd_ok(int x, int y) {
 
-	if (((x + y) < x) || ((x + y) < y)) {
+	// Detect Positive Overflow
+	if (((x + y) > 0) && (((x + y) < x) || ((x + y) < y))) {
+
+		return 0;
+	}
+
+	// Detect Negative Overflow (adding negative numbers)
+	if (((x + y) < 0) && (((x + y) > x) || ((x + y) > y))) {
+		//printf(COLOR_YELLOW "DEBUG - Negative Overflow\n");
 		return 0;
 	}
 
