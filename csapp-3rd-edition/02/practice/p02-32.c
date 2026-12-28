@@ -33,25 +33,38 @@ int tsub_ok(int x, int y);
 int main(void) {
 
 	printf("-------------------EXERCISE p02-32-------------------\n\n");
-	printf(COLOR_MAGENTA "Q. Write this function! Should return 1 if can be added without overflow.\n\n");
+	printf(COLOR_MAGENTA "Q. For what values of x and y will this function give incorrect results?\n\n");
 
-	printf(COLOR_CYAN    "    int tadd_ok(int x, int y);\n\n");
+	printf(COLOR_CYAN    "******************WORKING******************\n\n");
 
-	printf(COLOR_MAGENTA "(a) Normal\n");
 	printf(COLOR_CYAN    "     Add: " COLOR_RESET "5 + 1\n");
 	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(5,1)); 
 
+	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "35 - 30\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(35,30)); 
+
 	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "30 - 35\n");
-	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(6,5)); 
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(30,35)); 
 
-	printf(COLOR_MAGENTA "(b) Incorrect Values\n");
-	printf(COLOR_CYAN    "     Add: " COLOR_RESET "INT_MAX + 6\n");
-	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(INT_MAX,6)); 
+	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "-30 - -35\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(-30,-35)); 
 
-	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "INT_MAX - 6\n");
-	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(UINT_MAX,6)); 
+	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "30 - -35\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(30,-35)); 
 
-	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "\n\n");
+	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "-30 - 35\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(-30,35)); 
+
+	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "INT_MIN - 1\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(INT_MIN, 1)); 
+
+	printf(COLOR_CYAN    "***************NON-WORKING***************n\n");
+	printf(COLOR_CYAN    "Subtract: " COLOR_RESET "1 - INT_MIN\n");
+	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tsub_ok_buggy(1,INT_MIN)); 
+
+
+
+	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "Fails when INT_MIN is supplied as y, because -(INT_MIN) does not exist\n\n");
 
 
 	return 0;
@@ -60,13 +73,33 @@ int main(void) {
 /*┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
                    ❤︎︎࣪    F U N C T I O N S    ❤︎︎࣪    
   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛*/
+/*
 int tadd_ok(int x, int y) {
 
-	if (((x + y) < x) || ((x + y) < y)) {
+	// Detect Positive Overflow
+	if (((x + y) > 0) && (((x + y) < x) || ((x + y) < y))) {
+
+		return 0;
+	}
+
+	// Detect Negative Overflow (adding negative numbers)
+	if (((x + y) < 0) && (((x + y) > x) || ((x + y) > y))) {
+		//printf(COLOR_YELLOW "DEBUG - Negative Overflow\n");
 		return 0;
 	}
 
 	return 1;
+}
+*/
+
+int tadd_ok(int x, int y) {
+
+	int sum = x+y;
+	int neg_over = x < 0 && y < 0 && sum >= 0;
+	int pos_over = x >= 0 && y >= 0 && sum < 0;
+
+	return !neg_over && !pos_over;
+
 }
 
 int tsub_ok_buggy(int x, int y) {

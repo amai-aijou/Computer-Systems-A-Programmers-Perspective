@@ -71,19 +71,8 @@ int main(void) {
 	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_not_ok(UINT_MAX,1)); 
 
 	printf(COLOR_CYAN    "  Answer: " COLOR_RESET "sum may loop over, say from UINT_MAX to INT_MIN...subtracting x would make it cross that same line in the other direction!\n\n"); 
+	printf(COLOR_CYAN    "  Answer: " COLOR_RESET "They are an Abelian Group, meaning x + x - x = x, so subtracting doesn't do anything\n\n"); 
 
-	printf("------------------DEBUG TEST!!!!!!-------------------\n\n");
-	printf(COLOR_MAGENTA "Q. Write this function! Should return 1 if can be added without overflow.\n\n");
-
-	printf(COLOR_CYAN    "    int tadd_ok(int x, int y);\n\n");
-
-	printf(COLOR_MAGENTA "(a) Normal\n");
-	printf(COLOR_CYAN    "     Add: " COLOR_RESET "5 + 6\n");
-	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(5,6)); 
-
-	printf(COLOR_MAGENTA "(b) Overflow\n");
-	printf(COLOR_CYAN    "     Add: " COLOR_RESET "UINT_MAX + 6\n");
-	printf(COLOR_CYAN    "  Output: " COLOR_RESET "%d\n\n", tadd_ok(UINT_MAX,6)); 
 
 	return 0;
 }
