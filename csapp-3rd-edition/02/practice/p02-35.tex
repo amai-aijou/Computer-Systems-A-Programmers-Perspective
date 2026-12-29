@@ -1,0 +1,78 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\vspace*{-1in}
+
+\begin{center}
+	{\large \textbf{CSAPP - Practice Problem 2.35}}\\
+	{\large \textbf{Author: } amai-aijou}\\
+    {\footnotesize Mon Dec 28 06:09:00 PM CST 2026}
+\end{center}
+
+\section*{Practice Problem 2.35}
+
+%Consider the following function for testing multiplication overflow:
+
+%\begin{verbatim}
+%int tmult_ok(int x, int y) {
+%    int p = x*y;
+%    // Check if x is zero; if not, divide by p to get y */
+%    return !x || p/x == y;
+%}
+%\end{verbatim}
+
+You can't use subtraction to prove addition overflow, so why can you use division to test multiplication?
+Illustrate this mathematically. Remember to argue $x = 0$ is handled correctly.
+
+{\bfseries
+\begin{enumerate}
+	\item Show that $x \cdot y$ can be written as $x \cdot y = p + t2^w$, where $t \neq 0$ if, and only if, there is overflow
+	\item Show that $p = x \cdot q + r$, where $|r| < |x|$ and $q = y / x$
+	\item Prove that $q = y$ if and only if $r = t = 0$
+\end{enumerate}
+}
+
+\section*{Definitions}
+
+\begin{itemize}
+    \item test
+    \item test
+\end{itemize}
+
+\section*{Answers}
+
+\begin{enumerate}
+	\item When a bitstring $\vec{x}$ has a value that exceeds the $x_{w-1}$ bit (overflow), it crosses into $x_w$. We can dissect this bitstring into two halves:
+		$[x_{w-1},x_{w-2}...x_0]$ and $[x_{2w}...x_{w+1},x_w]$. 
+	\item 
+	\item 
+\end{enumerate}
+
+\end{document}
+
+\iffalse
+
+	printf(COLOR_MAGENTA "(1) Show that x*y can be written as x*y = p + t2^w, where t = 0 unless there is overflow\n");
+	printf(COLOR_CYAN    " Context: " COLOR_RESET "* When a bitstring exceeds length w-1, it crosses into bit w. Bit w equals x[w] * 2^w.\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "* You can cut a bitstring in two by multiplying the higher half by 2^n, where n is the number of bits to preserve below.\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "* Every bit above w-1 is a 2^w, aka one full rotation/overflow (landing on the same position) of p\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "* P is the sum of w-1 bits, and t represents every bit above w-1, which must be multiplied by 2^w + x[w-1]* -2^w-1 to form two's-complement\n\n");
+
+	printf(COLOR_CYAN    "     Ex.: " COLOR_RESET "5 * 4 = 4 + 1 * 2^4\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "\n");
+
+	printf(COLOR_MAGENTA "(2) Show that p = x * q + r, where ||r|| < ||x||\n");
+	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "6 = 2 * 3 + 0\n");
+	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "-7 = 3 * -2 + 1\n");
+	printf(COLOR_CYAN    "    Exp.: " COLOR_RESET "r is less than x because it's just the remainder of division.\n\n");
+
+	printf(COLOR_MAGENTA "(3) Prove that q = y if and only if r = t = 0\n");
+	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "6 = 2 * 3 + 0\n");
+	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "-7 = 3 * -2 + 1\n");
+	printf(COLOR_CYAN    "    Exp.: " COLOR_RESET "since INT_MIN = INT_MAX + 1, you will be 'off by 1' when negative, creating a remainder\n\n");
+\fi

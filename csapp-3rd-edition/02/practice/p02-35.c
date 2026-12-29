@@ -33,12 +33,18 @@ int main(void) {
 	printf(COLOR_MAGENTA "Q. You can't use subtraction to prove addition overflow, so why can you use division to test multiplication?\n\n");
 
 	printf(COLOR_CYAN    "    p = result of two's-complement multiplication on x and y\n");
-	printf(COLOR_CYAN    "    q = result of dividng p by x\n");
+	printf(COLOR_CYAN    "    q = result of dividng p by x\n\n");
 
-	printf(COLOR_MAGENTA "(1) Show that x*y can be written as x*y = p + t2w, where t = 0 unless there is overflow\n");
-	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "5 * 4 = 4 + 1 * 2^4\n");
-	printf(COLOR_CYAN    "   Simp.: " COLOR_RESET "it's essentially 4 + (number of times it loops past the width of the string, aka 2^4, or 16)\n");
-	printf(COLOR_CYAN    "   Expl.: " COLOR_RESET "U2T(p) = x[w-1]* -2^w + \n\n");
+	printf(COLOR_MAGENTA "(1) Show that x*y can be written as x*y = p + t2^w, where t = 0 unless there is overflow\n");
+	printf(COLOR_CYAN    " Context: " COLOR_RESET "* When a bitstring exceeds length w-1, it crosses into bit w. Bit w equals x[w] * 2^w.\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "* You can cut a bitstring in two by multiplying the higher half by 2^n, where n is the number of bits to preserve below.\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "* Every bit above w-1 is a 2^w, aka one full rotation/overflow (landing on the same position) of p\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "* P is the sum of w-1 bits, and t represents every bit above w-1, which must be multiplied by 2^w + x[w-1]* -2^w-1 to form two's-complement\n\n");
+
+	printf(COLOR_CYAN    "  Answer: " COLOR_RESET "\n\n");
+
+	printf(COLOR_CYAN    "     Ex.: " COLOR_RESET "5 * 4 = 4 + 1 * 2^4\n");
+	printf(COLOR_CYAN    "          " COLOR_RESET "\n");
 
 	printf(COLOR_MAGENTA "(2) Show that p = x * q + r, where ||r|| < ||x||\n");
 	printf(COLOR_CYAN    "    Ans.: " COLOR_RESET "6 = 2 * 3 + 0\n");
@@ -127,3 +133,4 @@ int tmult_ok(int x, int y) {
  *   0 || 0
  *
  *  return FALSE
+ */
