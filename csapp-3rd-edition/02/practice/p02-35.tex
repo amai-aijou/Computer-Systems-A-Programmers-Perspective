@@ -37,20 +37,53 @@ Illustrate this mathematically. Remember to argue $x = 0$ is handled correctly.
 \end{enumerate}
 }
 
-\section*{Definitions}
-
-\begin{itemize}
-    \item test
-    \item test
-\end{itemize}
-
 \section*{Answers}
 
 \begin{enumerate}
-	\item When a bitstring $\vec{x}$ has a value that exceeds the $x_{w-1}$ bit (overflow), it crosses into $x_w$. We can dissect this bitstring into two halves:
-		$[x_{w-1},x_{w-2}...x_0]$ and $[x_{2w}...x_{w+1},x_w]$. 
-	\item 
-	\item 
+	\item \textbf{Show that $x \cdot y$ can be written as $x \cdot y = p + t2^w$, where $t \neq 0$ if, and only if, there is overflow}\\\\
+		The product of $\vec{x} \cdot \vec{y}$ will be truncated to $w$ bits, but may take up to $2w$ bits to fully represent.
+		Values higher than $2^{w-1}-1$ create overflow, but as negative values may use sign extension or include a $1$ in the top bit, we cannot simply check whether $x_w$ and beyond are $0$.\\
+		We can test for overflow in bits $x_w$ and beyond by bisecting the bitstring to create two halves, $t$ and $p$:
+		\[
+			[x_{2w-1} \ldots x_{w+1},x_w]
+			\text{, and }
+			[x_{w-1},x_{w-2} \ldots x_0]
+		\]
+		The bottom half of the resulting string, $p$, becomes unsigned, as only the top bit in Two's-Complement is signed; thus, p becomes
+		\[
+			T2U_w(p) = p + p_{w-1}2^w
+		\] 
+		The top half is Two's-complement, $B2T(t)$, since the top bit is the sign bit. It is then multiplied by $2^w$, producing $t \cdot 2^w$
+		(just as $230$ can be split to $23 \cdot 10$ in decimal).
+		Reunify the two halves, then factor their common $2w$ multipliers together:
+		\begin{align*}
+			x \cdot y &= t \cdot 2^w + p + p_{w-1}2^w\\
+			          &= p + (t + p_{w-1})2^w
+		\end{align*}
+		\textbf{They worded the problem poorly.}
+		They absorbed the $p_{w-1}$ unsigned correction into $t$, so it represents two totally distinct numbers: $t = [x_{2w-1} \ldots x_{w+1},x_w] + p_{w-1}$
+
+
+
+
+
+
+		%Recall the formula for Two's-complement multiplication:
+		%\[
+		%	x \cdot \substack{t\\w} y = U2T_w((x \cdot y) \bmod 2^w)
+		%\]
+
+
+
+	%	The top half of the string, we'll call $t$, is Two's-Complement:
+	%	\[
+
+	%	\]
+
+
+
+	%\item 
+	%\item 
 \end{enumerate}
 
 \end{document}
